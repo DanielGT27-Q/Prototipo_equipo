@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VoleiMatch - Inscripción de Equipos</title>
+
+```
+<style>
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+
+    body {
+        font-family: Arial, Helvetica, sans-serif;
+        background: #f4f6f9;
+        color: #263238;
+    }
+
+    /* =========================
+       ENCABEZADO
+    ========================== */
+
+    header {
+        background: linear-gradient(135deg, #172554, #2563eb);
+        color: white;
+        padding: 24px 7%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+    }
+
+    .logo {
+        font-size: 27px;
+        font-weight: bold;
+    }
+
+    .logo span {
+        color: #facc15;
+    }
+
+    nav a {
+        color: white;
+        text-decoration: none;
+        margin-left: 25px;
+        font-weight: 600;
+    }
+
+    nav a:hover {
+        color: #facc15;
+    }
+
+    /* =========================
+       CONTENEDOR PRINCIPAL
+    ========================== */
+
+    main {
+        width: 86%;
+        max-width: 1300px;
+        margin: 35px auto;
+    }
+
+    .titulo {
+        margin-bottom: 25px;
+    }
+
+    .titulo h1 {
+        font-size: 30px;
+        color: #172554;
+        margin-bottom: 8px;
+    }
+
+    .titulo p {
+        color: #64748b;
+    }
+
+    /* =========================
+       INFORMACIÓN DEL TORNEO
+    ========================== */
+
+    .torneo {
+        background: white;
+        border-radius: 12px;
+        padding: 22px;
+        margin-bottom: 30px;
+        box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+        border-left: 5px solid #2563eb;
+    }
+
+    .torneo h2 {
+        color: #172554;
+        margin-bottom: 15px;
+    }
+
+    .datos-torneo {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 15px;
+    }
+
+    .dato {
+        background: #f8fafc;
+        padding: 12px;
+        border-radius: 8px;
+    }
+
+    .dato strong {
+        display: block;
+        color: #475569;
+        font-size: 13px;
+        margin-bottom: 5px;
+    }
+
+    /* =========================
+       SECCIONES
+    ========================== */
+
+    .seccion {
+        margin-top: 35px;
+    }
+
+    .seccion h2 {
+        color: #172554;
+        margin-bottom: 18px;
+        font-size: 24px;
+    }
+
+    /* =========================
+       EQUIPOS
+    ========================== */
+
+    .equipos {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 22px;
+    }
+
+    .equipo {
+        background: white;
+        border-radius: 12px;
+        padding: 22px;
+        box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+        transition: transform 0.2s;
+    }
+
+    .equipo:hover {
+        transform: translateY(-3px);
+    }
+
+    .equipo-header {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 18px;
+    }
+
+    .escudo {
+        width: 65px;
+        height: 65px;
+        border-radius: 50%;
+        background: #2563eb;
+        color: white;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-weight: bold;
+        font-size: 19px;
+    }
+
+    .equipo-header h3 {
+        color: #172554;
+        font-size: 21px;
+    }
+
+    .estado {
+        display: inline-block;
+        background: #dcfce7;
+        color: #166534;
+        padding: 4px 9px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: bold;
+        margin-top: 5px;
+    }
+
+    .atributos {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin-bottom: 18px;
+    }
+
+    .atributo {
+        background: #f8fafc;
+        padding: 10px;
+        border-radius: 7px;
+    }
+
+    .atributo strong {
+        display: block;
+        font-size: 12px;
+        color: #64748b;
+        margin-bottom: 4px;
+    }
+
+    .jugadores {
+        margin-bottom: 15px;
+    }
+
+    .jugadores-barra {
+        height: 9px;
+        background: #e2e8f0;
+        border-radius: 10px;
+        overflow: hidden;
+        margin-top: 7px;
+    }
+
+    .jugadores-progreso {
+        height: 100%;
+        background: #2563eb;
+    }
+
+    .botones {
+        display: flex;
+        gap: 10px;
+        margin-top: 15px;
+    }
+
+    button {
+        border: none;
+        border-radius: 7px;
+        padding: 10px 14px;
+        cursor: pointer;
+        font-weight: bold;
+        font-size: 13px;
+    }
+
+    .btn-principal {
+        background: #2563eb;
+        color: white;
+    }
+
+    .btn-principal:hover {
+        background: #1d4ed8;
+    }
+
+    .btn-secundario {
+        background: #e2e8f0;
+        color: #1e293b;
+    }
+
+    .btn-secundario:hover {
+        background: #cbd5e1;
+    }
+
+    /* =========================
+       SANCIONES
+    ========================== */
+
+    .sanciones-container {
+        background: white;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    th {
+        background: #172554;
+        color: white;
+        padding: 14px;
+        text-align: left;
+        font-size: 13px;
+    }
+
+    td {
+        padding: 14px;
+        border-bottom: 1px solid #e2e8f0;
+        font-size: 14px;
+    }
+
+    tr:hover {
+        background: #f8fafc;
+    }
+
+    .sancion-activa {
+        background: #fee2e2;
+        color: #991b1b;
+        padding: 5px 9px;
+        border-radius: 15px;
+        font-weight: bold;
+        font-size: 12px;
+    }
+
+    .jugador-nombre {
+        font-weight: bold;
+        color: #172554;
+    }
+
+    /* =========================
+       MODAL
+    ========================== */
+
+    .modal {
+        display: none;
+        position: fixed;
+        z-index: 10;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(15, 23, 42, 0.65);
+        justify-content: center;
+        align-items: center;
+    }
+
+    .modal-contenido {
+        background: white;
+        width: 90%;
+        max-width: 500px;
+        border-radius: 12px;
+        padding: 25px;
+        position: relative;
+    }
+
+    .modal-contenido h2 {
+        color: #172554;
+        margin-bottom: 20px;
+    }
+
+    .cerrar {
+        position: absolute;
+        right: 20px;
+        top: 15px;
+        font-size: 25px;
+        cursor: pointer;
+        color: #64748b;
+    }
+
+    .jugador-item {
+        padding: 12px;
+        border-bottom: 1px solid #e2e8f0;
+        display: flex;
+        justify-content: space-between;
+    }
+
+    .jugador-item:last-child {
+        border-bottom: none;
+    }
+
+    /* =========================
+       PIE DE PÁGINA
+    ========================== */
+
+    footer {
+        margin-top: 50px;
+        background: #172554;
+        color: white;
+        text-align: center;
+        padding: 22px;
+        font-size: 13px;
+    }
+
+    /* =========================
+       RESPONSIVE
+    ========================== */
+
+    @media (max-width: 850px) {
+
+        .equipos {
+            grid-template-columns: 1fr;
+        }
+
+        .datos-torneo {
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .sanciones-container {
+            overflow-x: auto;
+        }
+
+        table {
+            min-width: 800px;
+        }
+    }
+
+    @media (max-width: 550px) {
+
+        header {
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        nav a {
+            margin: 0 8px;
+        }
+
+        .datos-torneo {
+            grid-template-columns: 1fr;
+        }
+
+        .atributos {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+```
+
+</head>
+
+<body>
+
+<header>
+
+```
+<div class="logo">
+    Volei<span>Match</span>
+</div>
+
+<nav>
+    <a href="#equipos">Equipos</a>
+    <a href="#sanciones">Sanciones</a>
+</nav>
+```
+
+</header>
+
+<main>
+
+```
+<!-- TITULO -->
+
+<div class="titulo">
+
+    <h1>Inscripción de equipos</h1>
+
+    <p>
+        Consulta los equipos participantes, sus jugadores y el estado
+        disciplinario del torneo.
+    </p>
+
+</div>
+
+
+<!-- INFORMACIÓN DEL TORNEO -->
+
+<section class="torneo">
+
+    <h2>🏐 Torneo Interuniversitario de Voleibol 2026</h2>
+
+    <div class="datos-torneo">
+
+        <div class="dato">
+            <strong>Fecha de inicio</strong>
+            15 de septiembre de 2026
+        </div>
+
+        <div class="dato">
+            <strong>Fecha de finalización</strong>
+            30 de noviembre de 2026
+        </div>
+
+        <div class="dato">
+            <strong>Modalidad</strong>
+            Voleibol masculino
+        </div>
+
+        <div class="dato">
+            <strong>Equipos inscritos</strong>
+            6 equipos
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- EQUIPOS -->
+
+<section class="seccion" id="equipos">
+
+    <h2>Equipos inscritos</h2>
+
+    <div class="equipos">
+
+
+        <!-- EQUIPO 1 -->
+
+        <article class="equipo">
+
+            <div class="equipo-header">
+
+                <div class="escudo">UD</div>
+
+                <div>
+                    <h3>Universidad del Norte</h3>
+                    <span class="estado">Inscrito</span>
+                </div>
+
+            </div>
+
+
+            <div class="atributos">
+
+                <div class="atributo">
+                    <strong>Colores</strong>
+                    Azul y blanco
+                </div>
+
+                <div class="atributo">
+                    <strong>Sede habitual</strong>
+                    Coliseo Central
+                </div>
+
+                <div class="atributo">
+                    <strong>Capitán</strong>
+                    Carlos Rodríguez
+                </div>
+
+                <div class="atributo">
+                    <strong>Código</strong>
+                    EQ-001
+                </div>
+
+            </div>
+
+
+            <div class="jugadores">
+
+                <strong>Jugadores inscritos: 8</strong>
+
+                <div class="jugadores-barra">
+                    <div class="jugadores-progreso"
+                         style="width: 80%;">
+                    </div>
+                </div>
+
+            </div>
+
+
+            <div class="botones">
+
+                <button class="btn-principal"
+                        onclick="inscribirse('Universidad del Norte')">
+                    Inscribirse como jugador
+                </button>
+
+                <button class="btn-secundario"
+                        onclick="verJugadores('Universidad del Norte')">
+                    Ver jugadores
+                </button>
+
+            </div>
+
+        </article>
+
+
+        <!-- EQUIPO 2 -->
+
+        <article class="equipo">
+
+            <div class="equipo-header">
+
+                <div class="escudo">UA</div>
+
+                <div>
+                    <h3>Universidad de los Andes</h3>
+                    <span class="estado">Inscrito</span>
+                </div>
+
+            </div>
+
+
+            <div class="atributos">
+
+                <div class="atributo">
+                    <strong>Colores</strong>
+                    Rojo y negro
+                </div>
+
+                <div class="atributo">
+                    <strong>Sede habitual</strong>
+                    Coliseo Universitario
+                </div>
+
+                <div class="atributo">
+                    <strong>Capitán</strong>
+                    Andrés Martínez
+                </div>
+
+                <div class="atributo">
+                    <strong>Código</strong>
+                    EQ-002
+                </div>
+
+            </div>
+
+
+            <div class="jugadores">
+
+                <strong>Jugadores inscritos: 10</strong>
+
+                <div class="jugadores-barra">
+                    <div class="jugadores-progreso"
+                         style="width: 100%;">
+                    </div>
+                </div>
+
+            </div>
+
+
+            <div class="botones">
+
+                <button class="btn-principal"
+                        onclick="inscribirse('Universidad de los Andes')">
+                    Inscribirse como jugador
+                </button>
+
+                <button class="btn-secundario"
+                        onclick="verJugadores('Universidad de los Andes')">
+                    Ver jugadores
+                </button>
+
+            </div>
+
+        </article>
+
+
+        <!-- EQUIPO 3 -->
+
+        <article class="equipo">
+
+            <div class="equipo-header">
+
+                <div class="escudo">UN</div>
+
+                <div>
+                    <h3>Universidad Nacional</h3>
+                    <span class="estado">Inscrito</span>
+                </div>
+
+            </div>
+
+
+            <div class="atributos">
+
+                <div class="atributo">
+                    <strong>Colores</strong>
+                    Verde y blanco
+                </div>
+
+                <div class="atributo">
+                    <strong>Sede habitual</strong>
+                    Coliseo Nacional
+                </div>
+
+                <div class="atributo">
+                    <strong>Capitán</strong>
+                    Felipe Gómez
+                </div>
+
+                <div class="atributo">
+                    <strong>Código</strong>
+                    EQ-003
+                </div>
+
+            </div>
+
+
+            <div class="jugadores">
+
+                <strong>Jugadores inscritos: 6</strong>
+
+                <div class="jugadores-barra">
+                    <div class="jugadores-progreso"
+                         style="width: 60%;">
+                    </div>
+                </div>
+
+            </div>
+
+
+            <div class="botones">
+
+                <button class="btn-principal"
+                        onclick="inscribirse('Universidad Nacional')">
+                    Inscribirse como jugador
+                </button>
+
+                <button class="btn-secundario"
+                        onclick="verJugadores('Universidad Nacional')">
+                    Ver jugadores
+                </button>
+
+            </div>
+
+        </article>
+
+
+        <!-- EQUIPO 4 -->
+
+        <article class="equipo">
+
+            <div class="equipo-header">
+
+                <div class="escudo">UP</div>
+
+                <div>
+                    <h3>Universidad Pedagógica</h3>
+                    <span class="estado">Inscrito</span>
+                </div>
+
+            </div>
+
+
+            <div class="atributos">
+
+                <div class="atributo">
+                    <strong>Colores</strong>
+                    Amarillo y azul
+                </div>
+
+                <div class="atributo">
+                    <strong>Sede habitual</strong>
+                    Centro Deportivo
+                </div>
+
+                <div class="atributo">
+                    <strong>Capitán</strong>
+                    Juan Pérez
+                </div>
+
+                <div class="atributo">
+                    <strong>Código</strong>
+                    EQ-004
+                </div>
+
+            </div>
+
+
+            <div class="jugadores">
+
+                <strong>Jugadores inscritos: 7</strong>
+
+                <div class="jugadores-barra">
+                    <div class="jugadores-progreso"
+                         style="width: 70%;">
+                    </div>
+                </div>
+
+            </div>
+
+
+            <div class="botones">
+
+                <button class="btn-principal"
+                        onclick="inscribirse('Universidad Pedagógica')">
+                    Inscribirse como jugador
+                </button>
+
+                <button class="btn-secundario"
+                        onclick="verJugadores('Universidad Pedagógica')">
+                    Ver jugadores
+                </button>
+
+            </div>
+
+        </article>
+
+    </div>
+
+</section>
+
+
+<!-- SANCIONES -->
+
+<section class="seccion" id="sanciones">
+
+    <h2>⚠ Sanciones activas</h2>
+
+    <div class="sanciones-container">
+
+        <table>
+
+            <thead>
+
+                <tr>
+                    <th>Jugador</th>
+                    <th>Equipo</th>
+                    <th>Tipo</th>
+                    <th>Motivo</th>
+                    <th>Fecha</th>
+                    <th>Partidos pendientes</th>
+                    <th>Estado</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                <tr>
+
+                    <td>
+                        <span class="jugador-nombre">
+                            Diego Hernández
+                        </span>
+                    </td>
+
+                    <td>
+                        Universidad del Norte
+                    </td>
+
+                    <td>
+                        Suspensión
+                    </td>
+
+                    <td>
+                        Tarjeta roja
+                    </td>
+
+                    <td>
+                        10/09/2026
+                    </td>
+
+                    <td>
+                        2
+                    </td>
+
+                    <td>
+                        <span class="sancion-activa">
+                            Activa
+                        </span>
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+                        <span class="jugador-nombre">
+                            Mateo Sánchez
+                        </span>
+                    </td>
+
+                    <td>
+                        Universidad de los Andes
+                    </td>
+
+                    <td>
+                        Suspensión
+                    </td>
+
+                    <td>
+                        3 tarjetas amarillas
+                    </td>
+
+                    <td>
+                        12/09/2026
+                    </td>
+
+                    <td>
+                        1
+                    </td>
+
+                    <td>
+                        <span class="sancion-activa">
+                            Activa
+                        </span>
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+                        <span class="jugador-nombre">
+                            Sebastián Torres
+                        </span>
+                    </td>
+
+                    <td>
+                        Universidad Nacional
+                    </td>
+
+                    <td>
+                        Suspensión
+                    </td>
+
+                    <td>
+                        Conducta antideportiva
+                    </td>
+
+                    <td>
+                        14/09/2026
+                    </td>
+
+                    <td>
+                        1
+                    </td>
+
+                    <td>
+                        <span class="sancion-activa">
+                            Activa
+                        </span>
+                    </td>
+
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+```
+
+</main>
+
+<footer>
+
+```
+VoleiMatch © 2026 | Plataforma de gestión de torneos de voleibol
+```
+
+</footer>
+
+<!-- =========================
+     MODAL
+========================== -->
+
+<div class="modal" id="modal">
+
+```
+<div class="modal-contenido">
+
+    <span class="cerrar" onclick="cerrarModal()">
+        &times;
+    </span>
+
+    <h2 id="modalTitulo">
+        Jugadores
+    </h2>
+
+    <div id="listaJugadores"></div>
+
+</div>
+```
+
+</div>
+
+<script>
+
+    const jugadores = {
+
+        "Universidad del Norte": [
+            ["Carlos Rodríguez", "Central", "#4"],
+            ["Diego Hernández", "Opuesto", "#7"],
+            ["Luis Ramírez", "Libero", "#12"],
+            ["Andrés Torres", "Central", "#9"],
+            ["Miguel Castro", "Punta", "#11"],
+            ["Juan Gómez", "Punta", "#15"],
+            ["Daniel Pérez", "Opuesto", "#18"],
+            ["Santiago Ruiz", "Armador", "#3"]
+        ],
+
+        "Universidad de los Andes": [
+            ["Andrés Martínez", "Central", "#5"],
+            ["Mateo Sánchez", "Punta", "#8"],
+            ["Carlos López", "Armador", "#10"],
+            ["Jorge Díaz", "Opuesto", "#12"],
+            ["Felipe Torres", "Libero", "#2"],
+            ["Nicolás Gómez", "Punta", "#14"],
+            ["Sebastián Rojas", "Central", "#6"],
+            ["David Pérez", "Punta", "#17"],
+            ["Juan Castro", "Armador", "#1"],
+            ["Luis Torres", "Opuesto", "#13"]
+        ],
+
+        "Universidad Nacional": [
+            ["Felipe Gómez", "Central", "#4"],
+            ["Sebastián Torres", "Opuesto", "#7"],
+            ["Daniel Vargas", "Libero", "#2"],
+            ["Andrés Pérez", "Punta", "#9"],
+            ["Juan Martínez", "Armador", "#11"],
+            ["Carlos Rodríguez", "Punta", "#15"]
+        ],
+
+        "Universidad Pedagógica": [
+            ["Juan Pérez", "Central", "#5"],
+            ["Miguel Torres", "Punta", "#8"],
+            ["David Gómez", "Armador", "#3"],
+            ["Santiago López", "Opuesto", "#10"],
+            ["Felipe Díaz", "Libero", "#2"],
+            ["Andrés Castro", "Punta", "#14"],
+            ["Carlos Sánchez", "Central", "#6"]
+        ]
+
+    };
+
+
+    function verJugadores(equipo) {
+
+        const modal = document.getElementById("modal");
+        const titulo = document.getElementById("modalTitulo");
+        const lista = document.getElementById("listaJugadores");
+
+        titulo.textContent = "Jugadores - " + equipo;
+
+        lista.innerHTML = "";
+
+        jugadores[equipo].forEach(function(jugador) {
+
+            const elemento = document.createElement("div");
+
+            elemento.className = "jugador-item";
+
+            elemento.innerHTML = `
+                <span>
+                    <strong>${jugador[0]}</strong><br>
+                    ${jugador[1]}
+                </span>
+
+                <strong>${jugador[2]}</strong>
+            `;
+
+            lista.appendChild(elemento);
+
+        });
+
+        modal.style.display = "flex";
+    }
+
+
+    function cerrarModal() {
+
+        document.getElementById("modal").style.display = "none";
+
+    }
+
+
+    function inscribirse(equipo) {
+
+        alert(
+            "Formulario de inscripción\n\n" +
+            "Equipo seleccionado: " + equipo +
+            "\n\nEn el sistema real aquí se abriría " +
+            "el formulario para registrar al jugador."
+        );
+
+    }
+
+
+    window.onclick = function(event) {
+
+        const modal = document.getElementById("modal");
+
+        if (event.target === modal) {
+
+            cerrarModal();
+
+        }
+
+    };
+
+</script>
+
+</body>
+</html>
